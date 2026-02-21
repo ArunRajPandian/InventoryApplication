@@ -1,0 +1,35 @@
+openapi: 3.0.1
+info:
+  title: Inventory API
+  version: 1.0.0
+
+paths:
+  /api/inventories/search:
+    get:
+      summary: Search inventories
+      parameters:
+        - name: name
+          in: query
+          schema:
+            type: string
+        - name: category
+          in: query
+          schema:
+            type: string
+        - name: minPrice
+          in: query
+          schema:
+            type: number
+            format: double
+        - name: maxPrice
+          in: query
+          schema:
+            type: number
+            format: double
+        - name: minStock
+          in: query
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Successful search
